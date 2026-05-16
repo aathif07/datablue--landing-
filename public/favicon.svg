@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Sail -->
+  <path d="M35 5V75L75 75Z" fill="#1a3cff" />
+  <!-- Hull -->
+  <path d="M5 80L95 80L75 95H20L5 80Z" fill="#1a3cff" />
+</svg>

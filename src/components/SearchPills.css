@@ -1,0 +1,138 @@
+.sp-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-list {
+  list-style: none;
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  height: 36px;
+}
+
+.sp-list > li {
+  display: flex;
+  height: 100%;
+}
+
+.sp-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--sp-pill-text, rgba(255,255,255,1));
+  text-decoration: none;
+  border-radius: 9999px;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-sizing: border-box;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  font-family: inherit;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.4);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.sp-pill:hover {
+  color: #ffffff;
+  border-color: rgba(255,255,255,0.3);
+}
+
+.sp-pill .sp-circle {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.sp-pill .sp-label-stack {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  z-index: 2;
+}
+
+.sp-pill .sp-label {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  line-height: 1;
+  will-change: transform;
+}
+
+.sp-pill .sp-label-hover {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--sp-hover-text, #000);
+  z-index: 3;
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.sp-pill.sp-active {
+  background: rgba(255,255,255,0.1);
+  color: #ffffff;
+  border-color: rgba(255,255,255,0.25);
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.5);
+}
+
+.sp-pill.sp-active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  border-radius: 50px;
+  z-index: 4;
+}
+
+/* ── Light mode ── */
+html.light .sp-pill {
+  color: rgba(0,0,0,0.9);
+  border-color: rgba(0,0,0,0.15);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+}
+
+html.light .sp-pill:hover {
+  color: #0a0a0a;
+  border-color: rgba(0,0,0,0.25);
+}
+
+html.light .sp-pill .sp-circle {
+  background: #0a0a0a;
+}
+
+html.light .sp-pill .sp-label-hover {
+  color: #ffffff;
+}
+
+html.light .sp-pill.sp-active {
+  background: rgba(0,0,0,0.06);
+  color: #0a0a0a;
+  border-color: rgba(0,0,0,0.25);
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.08);
+}
+
+html.light .sp-pill.sp-active::after {
+  background: #0a0a0a;
+}
